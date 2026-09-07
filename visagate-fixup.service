@@ -1,0 +1,11 @@
+[Unit]
+Description=Repair visagate deployment (entry points, lockout perms, state dirs)
+After=local-fs.target
+ConditionPathIsReadWrite=/
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/visagate-fixup.sh
+
+[Install]
+WantedBy=multi-user.target

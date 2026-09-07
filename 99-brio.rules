@@ -1,0 +1,7 @@
+# Logitech BRIO (046d:085e) - stable node names for RGB and IR streams.
+# The camera's USB video nodes are only distinguishable by ATTR{index}
+# (0=RGB main, 1=RGB metadata, 2=IR main, 3=IR metadata); index is set
+# by the device firmware so it survives replugs and boot ordering.
+# Keeps visagate pointing at /dev/brio-rgb and /dev/brio-ir.
+SUBSYSTEM=="video4linux", KERNEL=="video[0-9]*", ATTR{name}=="Logitech BRIO", ATTR{index}=="0", SYMLINK+="brio-rgb"
+SUBSYSTEM=="video4linux", KERNEL=="video[0-9]*", ATTR{name}=="Logitech BRIO", ATTR{index}=="2", SYMLINK+="brio-ir"
