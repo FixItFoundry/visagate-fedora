@@ -1,0 +1,5 @@
+# ASUS Zenbook A16 (UX3607OA) - keep PMH0101 IR emitter off at boot/probe,
+# grant video-group write permissions for non-root lockscreen PAM (hyprlock /
+# kscreenlocker), and set OV02C10 default digital_gain=1408 for low-light RGB.
+ACTION=="add", SUBSYSTEM=="leds", KERNEL=="ir:flash*", ATTR{brightness}="0", RUN+="/usr/bin/chgrp video /sys/class/leds/%k/brightness", RUN+="/usr/bin/chmod 0664 /sys/class/leds/%k/brightness"
+ACTION=="add", SUBSYSTEM=="video4linux", KERNEL=="v4l-subdev*", ATTR{name}=="ov02c10*", RUN+="/usr/bin/v4l2-ctl -d /dev/%k -c digital_gain=1408"
