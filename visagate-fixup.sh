@@ -105,8 +105,7 @@ fi
 #     when /etc/visagate/pin.json exists as 0600 root:root)
 if [ -n "$PKG_DIR" ] && [ -f "$PKG_DIR/config.py" ]; then
   CFG="$PKG_DIR/config.py"
-  if ! grep -q "except PermissionError:" "$CFG"; then
-    python3 - "$CFG" <<'PYEOF'
+  python3 - "$CFG" <<'PYEOF'
 import sys
 
 p = sys.argv[1]
@@ -118,11 +117,15 @@ new = """    try:
             data = json.load(f)
     except PermissionError:
         return {"pin_hash": None, "pin_salt": None}"""
-if old in src:
-    open(p, "w").write(src.replace(old, new, 1))
-    print("applied pin.json non-root read guard to", p)
+# Patched already, with or without an explanatory comment inside the try.
+if "    try:\n        with open(PIN_FILE) as f:" in src:
+    sys.exit(0)
+if old not in src:
+    print(f"INFO: {p} has an unexpected _read_pin_file form; leaving as-is", file=sys.stderr)
+    sys.exit(0)
+open(p, "w").write(src.replace(old, new, 1))
+print("applied pin.json non-root read guard to", p)
 PYEOF
-  fi
 fi
 
 # 3. state dir + file perms
