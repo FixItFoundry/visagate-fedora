@@ -1,5 +1,7 @@
 # visagate-fedora
 
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/jcasco)
+
 [visagate](https://github.com/minerofthesoal/visagate) (face unlock for Windows Hello Cameras) on Fedora.
 
 ## Features/Contents
